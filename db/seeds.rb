@@ -70,25 +70,28 @@ projects_data = [
     match_titles: ["ApplyTrack", "applytrack", "applytrack - ai-powered job application tracker", "ApplyTrack - AI-Powered Job Application Tracker"]
   },
   {
-    slug: "skillpro",
-    title: "SkillPro",
-    description: "Multi-tenant skills-assessment platform for universities, running inside the ApplyTrack codebase. An LLM examiner holds a multi-turn conversation with a student, scores proficiency under a strict schema, and writes a private report for the instructor.",
-    project_url: "https://skillpro.org",
-    technologies: "Rails 8, Hotwire, Turbo Streams, PostgreSQL, OpenAI, Structured Outputs, Kamal",
+    slug: "skillpro-for-universities",
+    title: "SkillPro for Universities",
+    description: "White-labelled, multi-tenant platform where universities run AI skill assessments across their courses. An AI examiner holds a real conversation with each student, grades them against a taxonomy built from the professor's own course materials, and hands the instructor per-subskill analytics and CSV exports.",
+    project_url: nil,
+    technologies: "Rails 8, Hotwire, Turbo Streams, PostgreSQL, OpenAI, Structured Outputs, Solid Queue, Active Storage, Kamal",
     role: "Co-founder & Engineer",
     key_features: <<~TEXT.strip,
       AI examiner that holds a real back-and-forth with the student, carrying the whole conversation forward each turn and streaming its replies live
       The examiner is forced to answer in a fixed shape with a closed set of verdicts, so its decisions stay consistent and can be graded automatically
-      Proficiency scored 0-500, broken down per sub-skill, alongside progress and six signals on how the student engaged
-      A private write-up for the instructor that the student never sees, plus CSV exports and per-class analytics
-      Each university gets its own subdomain — students on one, instructors on another — with membership checked on every request and staff redirected to the right one automatically
-      Courses, classes and enrolments with invite flows, and features that can be switched on per organisation
-      ~2,500 lines of tests across models, requests and services
+      Professors upload their own course materials (PDF, PPTX, DOCX); the text is extracted, summarised and fed into the examiner's prompt so students are assessed on what was actually taught
+      From those materials the system derives a sub-skill taxonomy, then grades every finished assessment against it
+      Proficiency scored 0-500 and broken down per sub-skill, alongside progress and six signals on how the student engaged
+      A private write-up for the instructor the student never sees, plus per-class analytics — score spread, completion, retake improvement — each written as a single query to avoid N+1s
+      Each university gets its own subdomain, students on one and instructors on another, with membership checked on every request, unknown subdomains sent back to the main site, and staff redirected to the right one automatically
+      Per-tenant feature switches and white-labelling held in a settings column, down to whether a group is called a "Class" or a "Module"
+      Passwordless email-code login with cooldowns and lockout, and invites that fail closed when an email isn't on the allowlist
+      Instructor CSV exports at two levels: results per student, and every individual attempt including the ones never started
     TEXT
-    highlights: "A second product built inside an existing Rails codebase without forking it — subdomain tenancy and conditional branding let one deployment serve both. Live for a university pilot tenant.",
+    highlights: "A B2B product built inside an existing Rails codebase without forking it — subdomain tenancy and per-tenant branding let one deployment serve both. Live for a university pilot tenant.",
     featured: true,
     position: 3,
-    match_titles: ["SkillPro", "skillpro"]
+    match_titles: ["SkillPro for Universities", "skillpro for universities", "SkillPro", "skillpro"]
   },
   {
     slug: "cost-of-dubai",
@@ -112,6 +115,8 @@ projects_data = [
   }
 ]
 
+seeded_ids = []
+
 projects_data.each do |attrs|
   match_titles = attrs.delete(:match_titles)
 
@@ -125,12 +130,14 @@ projects_data.each do |attrs|
   project.assign_attributes(attrs)
   project.save!
 
+  seeded_ids << project.id
   puts "#{project.featured? ? '★' : '·'} #{project.title} (slug: #{project.slug})"
 end
 
-# Remove any leftover legacy projects not in the canonical seed list
-canonical_slugs = projects_data.map { |p| p[:slug] }
-legacy = Project.where.not(slug: canonical_slugs)
+# Remove any leftover legacy projects. Keyed on the ids actually saved above, not on the
+# slugs declared here — the model regenerates the slug from the title, so a declared slug
+# that doesn't match `title.parameterize` would otherwise delete the row it just created.
+legacy = Project.where.not(id: seeded_ids)
 if legacy.any?
   puts "\nRemoving #{legacy.count} legacy project(s):"
   legacy.each { |p| puts "  - #{p.title} (slug: #{p.slug})"; p.destroy }
