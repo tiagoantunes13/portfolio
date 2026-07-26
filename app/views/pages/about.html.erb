@@ -5,7 +5,7 @@
       About Me
     </h1>
     <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto">
-      Software engineer building modern web applications with Ruby on Rails.
+      Rails 8 + AI engineer taking product ideas from prototype to production.
     </p>
   </div>
 
@@ -14,15 +14,48 @@
     <div class="bg-[#152331] rounded-xl p-4 sm:p-6 md:p-8 shadow-sm">
       <h2 class="text-white text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Background</h2>
       <p class="text-[#92adc9] text-sm sm:text-base leading-relaxed mb-4">
-        I'm a software engineer with 3 years of experience building full-stack web applications with Ruby on Rails.
-        In my free time, I love building with AI, leveraging existing models to create practical solutions that solve
-        real problems—from intelligent job application tracking to social wishlist platforms with automated product discovery.
+        Software engineer with 3+ years building production Rails systems and applied AI. I architect the scalable parts — multi-tenant data, async jobs, modular providers — into the first prototype so it doesn't need a rewrite later.
       </p>
       <p class="text-[#92adc9] text-sm sm:text-base leading-relaxed">
-        I've built and deployed personal projects like ApplyTrack and Wishly to explore integrating AI capabilities
-        in meaningful ways—conversational interfaces, automated data extraction, and intelligent automation—while
-        maintaining solid full-stack development practices with modern Rails and Hotwire.
+        Currently shipping four AI-powered SaaS products end-to-end (Tablrr, Tripr, ApplyTrack, SkillPro). Previously shipped AI features from zero to production at HYP (TopCashback's RAG-based content classifier; SprintCV's CV import, fit classification, JD-tailored CV generator, and conversational assistant with function-calling), and built blockchain ingestion pipelines at Koinly.
       </p>
+    </div>
+
+    <div class="bg-[#152331] rounded-xl p-4 sm:p-6 md:p-8 shadow-sm">
+      <h2 class="text-white text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Experience</h2>
+
+      <div class="mb-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+          <h3 class="text-white text-base sm:text-lg font-semibold">Co-Founder &amp; Engineer — Tablrr, Tripr &amp; ApplyTrack</h3>
+          <span class="text-primary text-xs sm:text-sm">Mar 2026 – Present · Remote (Portugal &amp; Dubai)</span>
+        </div>
+        <p class="text-[#92adc9] text-sm leading-relaxed">
+          Two-person venture with four AI products live in production; I write the code, my co-founder runs business development from Dubai. Built Tablrr's two MCP servers from scratch rather than on top of a library, so external AI agents can run a restaurant directly — with a confirmation step before anything irreversible. Built Tripr's pipeline, routing each step to a different model and using a deliberately sceptical one to fact-check the others, plus a scheduler that fits a day around meal times and travel. Built ApplyTrack's acting AI chat across a web app and Chrome extension, and SkillPro's multi-tenant AI examiner for universities. Run it all on my own infrastructure — Docker, Kamal, Postgres, Redis, background queues, Sentry, GitHub Actions CI.
+        </p>
+      </div>
+
+      <div class="mb-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+          <h3 class="text-white text-base sm:text-lg font-semibold">Software Engineer — Koinly</h3>
+          <span class="text-primary text-xs sm:text-sm">Dec 2025 – Mar 2026 · Remote</span>
+        </div>
+        <p class="text-[#92adc9] text-sm leading-relaxed">
+          Built blockchain API integrations and CSV data mappers for cryptocurrency transaction importing. Designed ingestion pipelines to parse and classify transaction types (trades, transfers, staking, rewards) for automated tax reporting. Resolved data inconsistencies across third-party blockchain APIs and exchange file formats.
+        </p>
+      </div>
+
+      <div class="mb-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+          <h3 class="text-white text-base sm:text-lg font-semibold">Software Engineer — HYP</h3>
+          <span class="text-primary text-xs sm:text-sm">Sep 2022 – Dec 2025 · Coimbra, Portugal</span>
+        </div>
+        <p class="text-[#92adc9] text-sm leading-relaxed mb-3">
+          <strong class="text-white/90">TopCashback</strong> — Built an AI-powered promotional content classification and rating system on Rails from initial prototype to production. Integrated RAG with vector embeddings to provide contextual data to LLMs. Designed similarity + consensus pre-filtering logic to keep LLM API costs scalable as volume grew.
+        </p>
+        <p class="text-[#92adc9] text-sm leading-relaxed">
+          <strong class="text-white/90">SprintCV (Recruitment Platform)</strong> — Built AI-powered CV import with structured outputs across multiple LLM providers; candidate-to-job fit classification system; JD-tailored CV generator with multi-step pipeline; and a conversational AI assistant with function-calling tools for natural-language profile updates. Also delivered RESTful APIs for integrating SprintCV services with external platforms.
+        </p>
+      </div>
     </div>
 
     <div class="bg-[#152331] rounded-xl p-4 sm:p-6 md:p-8 shadow-sm">
@@ -30,46 +63,32 @@
 
       <h3 class="text-primary text-sm sm:text-base font-semibold mb-3 mt-4">Languages & Frameworks</h3>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> Ruby on Rails 8
-        </div>
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> Hotwire (Turbo & Stimulus)
-        </div>
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> Tailwind CSS
-        </div>
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> PostgreSQL
-        </div>
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> Redis
-        </div>
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> AI & LLMs
-        </div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Ruby on Rails 8</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Python</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> JavaScript</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Hotwire (Turbo & Stimulus)</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Tailwind CSS</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> PostgreSQL</div>
+      </div>
+
+      <h3 class="text-primary text-sm sm:text-base font-semibold mb-3 mt-4">AI & LLM Stack</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+        <div class="text-gray-300"><span class="text-primary">▪</span> LLM APIs (OpenAI, Anthropic, Gemini, DeepSeek)</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> RAG & Vector Embeddings</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Function-Calling</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Structured Outputs</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> MCP Servers</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Multi-Agent Pipelines</div>
       </div>
 
       <h3 class="text-primary text-sm sm:text-base font-semibold mb-3">Deployment & Tools</h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> Kamal Deployment
-        </div>
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> Docker
-        </div>
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> Stripe Integration
-        </div>
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> Git/GitHub
-        </div>
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> RESTful APIs
-        </div>
-        <div class="text-gray-300">
-          <span class="text-primary">▪</span> Third-party API Integration
-        </div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Kamal Deployment</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Docker</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Solid Queue / Cache / Cable</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Stripe Integration</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> RESTful APIs</div>
+        <div class="text-gray-300"><span class="text-primary">▪</span> Git / GitHub / GitLab</div>
       </div>
     </div>
 

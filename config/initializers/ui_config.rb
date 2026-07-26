@@ -102,9 +102,9 @@ module UiConfig
 
   # Brand configuration
   BRAND = {
-    name: "Your Name",  # Update this with your actual name
+    name: "Tiago Antunes",
     logo_path: "/logo.svg",
-    logo_alt: "Portfolio Logo"
+    logo_alt: "Tiago Antunes — Portfolio"
   }.freeze
 
   # Social links
