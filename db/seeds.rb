@@ -132,20 +132,26 @@ projects_data.each do |attrs|
 
   seeded_ids << project.id
 
-  # Attach the screenshot shipped in public/project-shots/ if it isn't already on the
-  # record. Active Storage blobs live in the database + storage volume, not in git, so
-  # a fresh production deploy has no images until this runs. Re-running is cheap: the
-  # checksum comparison means an unchanged file is never re-uploaded.
-  shot = Rails.root.join("public", "project-shots", "#{project.slug}.png")
+  # Attach the screenshots shipped in public/project-shots/. Files are named
+  # {slug}-1.png, {slug}-2.png, ... and attached in that order: the first becomes the
+  # card thumbnail, the rest fill the "ls screenshots/" gallery on the detail page.
+  # Active Storage blobs live in the database + storage volume, not in git, so a fresh
+  # production deploy has no images until this runs. Re-running is cheap: if the set of
+  # checksums already matches, nothing is re-uploaded.
+  shots = Dir.glob(Rails.root.join("public", "project-shots", "#{project.slug}-*.png"))
+             .sort_by { |f| f[/-(\d+)\.png\z/, 1].to_i }
   image_note = ""
-  if File.exist?(shot)
-    checksum = Digest::MD5.base64digest(File.read(shot))
-    unless project.images.any? { |img| img.checksum == checksum }
+  if shots.any?
+    want = shots.map { |f| Digest::MD5.base64digest(File.read(f)) }
+    have = project.images.map(&:checksum)
+    if want != have
       project.images.purge
-      project.images.attach(
-        io: File.open(shot), filename: "#{project.slug}.png", content_type: "image/png"
-      )
-      image_note = " [image attached]"
+      shots.each do |f|
+        project.images.attach(
+          io: File.open(f), filename: File.basename(f), content_type: "image/png"
+        )
+      end
+      image_note = " [#{shots.size} image#{'s' if shots.size != 1} attached]"
     end
   end
 
