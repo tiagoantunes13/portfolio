@@ -1,10 +1,10 @@
 module ApplicationHelper
   def meta_title
-    content_for?(:meta_title) ? content_for(:meta_title) : "Tiago Antunes - AI-Driven Software Engineer"
+    content_for?(:meta_title) ? content_for(:meta_title) : "Tiago Antunes - AI Engineer (Rails, LLM Systems, RAG & Agents)"
   end
 
   def meta_description
-    content_for?(:meta_description) ? content_for(:meta_description) : "Building intelligent web solutions with Ruby on Rails and modern AI frameworks. Specializing in LLMs, RAG systems, and AI-powered automation."
+    content_for?(:meta_description) ? content_for(:meta_description) : "AI engineer building production LLM systems on Ruby on Rails and Python - RAG, function-calling agents, MCP servers, and multi-model pipelines. Co-founder of three live AI SaaS products."
   end
 
   def meta_image
