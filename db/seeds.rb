@@ -131,7 +131,25 @@ projects_data.each do |attrs|
   project.save!
 
   seeded_ids << project.id
-  puts "#{project.featured? ? '★' : '·'} #{project.title} (slug: #{project.slug})"
+
+  # Attach the screenshot shipped in public/project-shots/ if it isn't already on the
+  # record. Active Storage blobs live in the database + storage volume, not in git, so
+  # a fresh production deploy has no images until this runs. Re-running is cheap: the
+  # checksum comparison means an unchanged file is never re-uploaded.
+  shot = Rails.root.join("public", "project-shots", "#{project.slug}.png")
+  image_note = ""
+  if File.exist?(shot)
+    checksum = Digest::MD5.base64digest(File.read(shot))
+    unless project.images.any? { |img| img.checksum == checksum }
+      project.images.purge
+      project.images.attach(
+        io: File.open(shot), filename: "#{project.slug}.png", content_type: "image/png"
+      )
+      image_note = " [image attached]"
+    end
+  end
+
+  puts "#{project.featured? ? '★' : '·'} #{project.title} (slug: #{project.slug})#{image_note}"
 end
 
 # Remove any leftover legacy projects. Keyed on the ids actually saved above, not on the
