@@ -73,7 +73,7 @@
       <div class="flex flex-wrap gap-3">
         <% if @project.project_url.present? %>
           <%= link_to @project.project_url, target: "_blank", rel: "noopener noreferrer", class: "flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded h-10 px-4 @[480px]:h-12 @[480px]:px-5 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] @[480px]:text-base hover:bg-accent-secondary hover:text-white transition-colors" do %>
-            <span class="truncate">View Live Demo →</span>
+            <span class="truncate">Visit <%= @project.title %> →</span>
           <% end %>
         <% end %>
         <% if @project.github_url.present? %>

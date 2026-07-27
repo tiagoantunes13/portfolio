@@ -51,7 +51,7 @@ projects_data = [
   {
     slug: "applytrack",
     title: "ApplyTrack",
-    description: "Rails 8 job application tracker shipped as a web app plus a Chrome extension. One Rails backend powering two surfaces, with an agentic LLM chat that performs stateful job discovery and application management through function-calling tools.",
+    description: "Rails 8 job application tracker shipped as a web app plus a Chrome extension, both served by one backend. Its AI assistant doesn't just answer — it calls tools to build applications from a LinkedIn URL, score how well a CV matches a job, and write the cover letter.",
     project_url: "https://applytrack.site",
     technologies: "Rails 8, Hotwire, Turbo Streams, Tailwind, PostgreSQL, Devise, RubyLLM, Chrome Extension (Manifest V3), Adzuna, JSearch, Remotive, Stripe, Kamal",
     role: "Co-founder & Engineer",
@@ -64,7 +64,7 @@ projects_data = [
       Job search that queries Adzuna, JSearch and Remotive together, normalising salary and remote status into one shape, with caching per source
       Chrome extension (Manifest V3) that talks to the same Rails backend directly from LinkedIn job pages
     TEXT
-    highlights: "One Rails backend powering two surfaces — web app and Chrome MV3 extension — with agentic chat, scraping, and multi-provider sourcing.",
+    highlights: "Two surfaces off one codebase — a Rails web app and a Chrome extension that injects into LinkedIn job pages — with an AI assistant that acts through tools rather than just replying.",
     featured: true,
     position: 2,
     match_titles: ["ApplyTrack", "applytrack", "applytrack - ai-powered job application tracker", "ApplyTrack - AI-Powered Job Application Tracker"]
@@ -96,7 +96,7 @@ projects_data = [
   {
     slug: "cost-of-dubai",
     title: "Cost of Dubai",
-    description: "Cost-of-living calculator for Dubai. Estimates monthly and arrival-phase budgets based on household composition, housing preferences, and lifestyle, with salary runway analysis and multi-currency support.",
+    description: "Relocation calculator for Dubai. Works out what a household would actually spend each month and how much cash it needs to land safely, then turns both into a single verdict on whether the move adds up.",
     project_url: "https://costofdubai.com",
     technologies: "Rails 8, Hotwire (Turbo + Stimulus), Tailwind, PostgreSQL, Solid Queue/Cache/Cable, Kamal",
     role: "Engineer — end-to-end",
