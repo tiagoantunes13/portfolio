@@ -89,7 +89,8 @@
   <% if @project.primary_image.present? %>
     <div class="px-4 sm:px-8 md:px-20 lg:px-40 pb-10">
       <div class="max-w-[900px] mx-auto rounded-lg overflow-hidden">
-        <%= image_tag @project.primary_image, class: "w-full h-auto", alt: "#{@project.title} screenshot" %>
+        <%= image_tag @project.primary_image, class: "w-full h-auto",
+                      alt: project_image_alt(@project, @project.primary_image) %>
       </div>
     </div>
   <% end %>
@@ -151,7 +152,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <% @project.images.drop(1).each do |image| %>
             <div class="w-full rounded-lg overflow-hidden">
-              <%= image_tag image, class: "w-full h-auto", alt: "#{@project.title} screenshot" %>
+              <%= image_tag image, class: "w-full h-auto", loading: "lazy",
+                            alt: project_image_alt(@project, image) %>
             </div>
           <% end %>
         </div>

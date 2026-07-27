@@ -14,4 +14,17 @@ module ApplicationHelper
   def meta_url
     content_for?(:meta_url) ? content_for(:meta_url) : request.original_url
   end
+
+  # Screenshots are shipped as "{slug}-{n}-{what-it-shows}.png", so the filename
+  # already describes the view. Turn it into real alt text instead of repeating
+  # "<project> screenshot" on every image in the gallery.
+  def project_image_alt(project, image)
+    detail = File.basename(image.filename.to_s, ".*")
+                 .delete_prefix(project.slug)
+                 .sub(/\A-\d+-?/, "")
+                 .tr("-_", "  ")
+                 .strip
+
+    detail.present? ? "#{project.title} — #{detail}" : "#{project.title} screenshot"
+  end
 end
