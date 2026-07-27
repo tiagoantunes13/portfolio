@@ -138,8 +138,8 @@ projects_data.each do |attrs|
   # Active Storage blobs live in the database + storage volume, not in git, so a fresh
   # production deploy has no images until this runs. Re-running is cheap: if the set of
   # checksums already matches, nothing is re-uploaded.
-  shots = Dir.glob(Rails.root.join("public", "project-shots", "#{project.slug}-*.png"))
-             .sort_by { |f| f[/-(\d+)\.png\z/, 1].to_i }
+  shots = Dir.glob(Rails.root.join("public", "project-shots", "#{project.slug}-*.webp"))
+             .sort_by { |f| f[/-(\d+)-/, 1].to_i }
   image_note = ""
   if shots.any?
     want = shots.map { |f| Digest::MD5.base64digest(File.read(f)) }
@@ -148,7 +148,7 @@ projects_data.each do |attrs|
       project.images.purge
       shots.each do |f|
         project.images.attach(
-          io: File.open(f), filename: File.basename(f), content_type: "image/png"
+          io: File.open(f), filename: File.basename(f), content_type: "image/webp"
         )
       end
       image_note = " [#{shots.size} image#{'s' if shots.size != 1} attached]"
