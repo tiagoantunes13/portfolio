@@ -143,21 +143,54 @@
   <% end %>
 
   <!-- Image Gallery -->
-  <% if @project.images.count > 1 %>
-    <div class="px-4 sm:px-8 md:px-20 lg:px-40 pb-10">
-      <div class="max-w-[900px] mx-auto">
-        <h2 class="text-primary text-lg sm:text-xl md:text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">
+  <% gallery_images = @project.images.drop(1) %>
+  <% if gallery_images.any? %>
+    <div class="px-4 sm:px-8 md:px-12 lg:px-20 pb-10" data-controller="lightbox">
+      <div class="max-w-[1200px] mx-auto">
+        <h2 class="text-primary text-lg sm:text-xl md:text-[22px] font-bold leading-tight tracking-[-0.015em] pb-1">
           ls screenshots/
         </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <% @project.images.drop(1).each do |image| %>
-            <div class="w-full rounded-lg overflow-hidden">
-              <%= image_tag image, class: "w-full h-auto", loading: "lazy",
-                            alt: project_image_alt(@project, image) %>
-            </div>
+        <p class="text-white/40 font-mono text-xs pb-5">
+          <%= pluralize(gallery_images.size, "file") %> · click to enlarge
+        </p>
+
+        <div class="flex flex-col gap-10">
+          <% gallery_images.each do |image| %>
+            <% caption = project_image_caption(@project, image) %>
+            <figure>
+              <button type="button" class="block w-full group cursor-zoom-in"
+                      data-action="lightbox#open"
+                      data-lightbox-src-param="<%= url_for(image) %>"
+                      data-lightbox-alt-param="<%= project_image_alt(@project, image) %>">
+                <span class="block w-full rounded-lg overflow-hidden border border-primary/20 transition-colors group-hover:border-primary/60">
+                  <%# Cap the height so a tall screenshot can't take over the page; the
+                      lightbox is there for anyone who wants it at full size. %>
+                  <%= image_tag image, class: "w-full h-auto block max-h-[70vh] object-contain object-top bg-black/20",
+                                loading: "lazy", alt: project_image_alt(@project, image) %>
+                </span>
+              </button>
+              <% if caption.present? %>
+                <figcaption class="text-primary/70 font-mono text-xs sm:text-sm pt-2">
+                  <span class="text-primary/40">&rsaquo;</span> <%= caption %>
+                </figcaption>
+              <% end %>
+            </figure>
           <% end %>
         </div>
       </div>
+
+      <dialog data-lightbox-target="dialog"
+              class="backdrop:bg-black/85 bg-transparent p-0 max-w-none max-h-none w-full h-full"
+              data-action="click->lightbox#backdropClose close->lightbox#closed">
+        <div class="w-full h-full flex items-center justify-center p-4 sm:p-8">
+          <img data-lightbox-target="image" src="" alt=""
+               class="max-w-full max-h-full object-contain rounded-lg">
+        </div>
+        <button type="button" data-action="lightbox#close" aria-label="Close"
+                class="fixed top-4 right-5 text-white/70 hover:text-white font-mono text-sm">
+          [ esc ]
+        </button>
+      </dialog>
     </div>
   <% end %>
 

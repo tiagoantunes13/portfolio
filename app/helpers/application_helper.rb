@@ -19,13 +19,20 @@ module ApplicationHelper
   # already describes the view. Turn it into real alt text instead of repeating
   # "<project> screenshot" on every image in the gallery.
   def project_image_alt(project, image)
-    detail = File.basename(image.filename.to_s, ".*")
-                 .delete_prefix(project.slug)
-                 .sub(/\A-\d+-?/, "")
-                 .tr("-_", "  ")
-                 .strip
+    detail = project_image_caption(project, image)
 
     detail.present? ? "#{project.title} — #{detail}" : "#{project.title} screenshot"
+  end
+
+  # Just the descriptive part of the filename, for the caption printed under each
+  # gallery image ("live floor", "ai access mcp"). Blank when the filename carries
+  # no description, so the caller can skip the caption entirely.
+  def project_image_caption(project, image)
+    File.basename(image.filename.to_s, ".*")
+        .delete_prefix(project.slug)
+        .sub(/\A-\d+-?/, "")
+        .tr("-_", "  ")
+        .strip
   end
 
   # The full technologies string runs to a dozen entries, which crowds out the
