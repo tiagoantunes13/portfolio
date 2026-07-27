@@ -1,0 +1,54 @@
+<%# locals: (project:) -%>
+<%
+  techs, extra = project_tech_preview(project)
+  accent = project.featured? ? "border-primary/30" : "border-white/10"
+%>
+<%= link_to project_path(project), class: "group block rounded-lg border #{accent} bg-black/20 overflow-hidden transition-colors duration-300 hover:border-primary/60 hover:bg-black/30" do %>
+  <div class="flex flex-col md:flex-row">
+
+    <%# Screenshot — wide enough to actually read on a listing page %>
+    <div class="w-full md:w-1/2 md:shrink-0 overflow-hidden bg-black/40 aspect-video">
+      <% if project.primary_image.present? %>
+        <%= image_tag project.primary_image, loading: "lazy",
+              alt: project_image_alt(project, project.primary_image),
+              class: "w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" %>
+      <% else %>
+        <div class="w-full h-full flex items-center justify-center">
+          <span class="text-white/25 font-mono text-xs">no preview</span>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="flex-1 p-5 sm:p-6 flex flex-col gap-3 min-w-0">
+      <div class="flex items-center flex-wrap gap-x-3 gap-y-2">
+        <h2 class="text-white text-lg sm:text-xl font-bold tracking-tight">
+          <%= project.title %>
+        </h2>
+        <% if project.featured? %>
+          <span class="font-mono text-xs uppercase tracking-wider text-accent-secondary border border-accent-secondary/40 rounded px-2 py-0.5 whitespace-nowrap">featured</span>
+        <% end %>
+      </div>
+
+      <% if project.role.present? %>
+        <p class="text-primary/80 font-mono text-xs -mt-1"><%= project.role %></p>
+      <% end %>
+
+      <p class="text-white/65 text-sm leading-relaxed line-clamp-3">
+        <%= project.description %>
+      </p>
+
+      <% if techs.any? %>
+        <div class="flex flex-wrap gap-1.5 mt-auto pt-1">
+          <% techs.each do |tech| %>
+            <span class="font-mono text-xs text-primary/80 bg-primary/10 border border-primary/20 rounded px-2 py-0.5"><%= tech %></span>
+          <% end %>
+          <% if extra.positive? %>
+            <span class="font-mono text-xs text-white/40 px-1 py-0.5">+<%= extra %> more</span>
+          <% end %>
+        </div>
+      <% end %>
+
+      <span class="font-mono text-xs text-primary group-hover:text-accent-secondary transition-colors pt-1">[ view details ] →</span>
+    </div>
+  </div>
+<% end %>
