@@ -2,7 +2,7 @@
 service: portfolio
 
 # Name of the container image.
-image: dockeruser123123333333333/portfolio
+image: tiagoantunes13/portfolio
 
 # Deploy to these servers.
 servers:
@@ -26,9 +26,8 @@ proxy:
 
 # Credentials for your image host.
 registry:
-  # Specify the registry server, if you're not using Docker Hub
-  # server: registry.digitalocean.com / ghcr.io / ...
-  username: dockeruser123123333333333
+  server: ghcr.io
+  username: tiagoantunes13
 
   # Always use an access token rather than real password when possible.
   password:
